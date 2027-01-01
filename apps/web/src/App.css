@@ -214,6 +214,7 @@ h2 {
 }
 .progress-nav li span {
   display: grid;
+  flex-shrink: 0;
   width: 1.8rem;
   height: 1.8rem;
   border: 1px solid #aeb6b1;
@@ -263,7 +264,7 @@ h2 {
   padding-block: 4.5rem;
   border-bottom: 1px solid #17201f20;
 }
-.section-copy {
+.workspace .section-copy {
   align-self: start;
   position: sticky;
   top: 5.2rem;
@@ -388,11 +389,25 @@ textarea {
   color: #68736f;
   font-weight: 400;
 }
+.results-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  overflow-wrap: anywhere;
+}
+.results-section h2 {
+  max-width: none;
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.results-section .section-copy p:last-child {
+  margin-bottom: 0;
+}
 .score-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.65rem;
-  margin-bottom: 1rem;
 }
 .score {
   padding: 1rem;
@@ -423,7 +438,14 @@ textarea {
 .requirement-list,
 .change-list {
   display: grid;
-  gap: 0.8rem;
+  gap: 1rem;
+}
+.requirement-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  align-items: start;
+}
+.requirement-card > p:last-child {
+  margin-bottom: 0;
 }
 .requirement-card h3,
 .change-card h3 {
@@ -438,6 +460,9 @@ textarea {
 }
 .card-meta {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
   justify-content: space-between;
   margin-bottom: 0.75rem;
   color: #64706b;
@@ -484,11 +509,17 @@ blockquote cite {
   font-weight: 750;
 }
 .review-section {
-  border-bottom: 0;
+  border-top: 1px solid #17201f20;
+}
+.review-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
 }
 .warning-box {
-  margin-bottom: 1rem;
   padding: 1rem 1.2rem;
+  line-height: 1.5;
   color: #742c2c;
   background: #fff1ec;
   border: 1px solid #e2b2a5;
@@ -498,8 +529,12 @@ blockquote cite {
   margin-bottom: 0;
   padding-left: 1.25rem;
 }
+.warning-box li + li {
+  margin-top: 0.4rem;
+}
 .suggested-text {
   padding: 0.8rem;
+  white-space: pre-line;
   color: #203f35 !important;
   background: #edf4ef;
   border-radius: 0.45rem;
@@ -507,6 +542,8 @@ blockquote cite {
 }
 fieldset {
   display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
   gap: 1rem;
   margin: 1rem 0 0;
   padding: 0.8rem 0 0;
@@ -528,15 +565,13 @@ fieldset label {
   font-size: 0.8rem;
   font-weight: 800;
 }
-.final-editor {
-  margin-top: 1rem;
-}
-.approval-box {
-  align-items: center;
-}
 .approval-box label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
   font-size: 0.87rem;
   font-weight: 750;
+  line-height: 1.5;
 }
 .export-panel {
   display: block;
@@ -625,17 +660,31 @@ footer {
   border-top: 1px solid #17201f20;
   font-size: 0.82rem;
 }
+@media (min-width: 851px) {
+  .review-columns {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .final-editor:only-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 851px) and (min-height: 600px) {
+  .final-editor {
+    position: sticky;
+    top: 5rem;
+  }
+  .final-editor textarea {
+    max-height: calc(100vh - 16rem);
+  }
+}
 @media (max-width: 850px) {
   .product-intro,
   .workspace {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .section-copy {
+  .workspace .section-copy {
     position: static;
-  }
-  .score-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
   .product-intro {
     align-items: start;
@@ -672,16 +721,20 @@ footer {
   .danger-button {
     width: 100%;
   }
-  .score-grid,
+  .score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .requirement-card,
+  .change-card,
+  .final-editor {
+    padding: 1rem;
+  }
   .download-grid {
     grid-template-columns: 1fr;
   }
   .input-heading {
     flex-direction: column;
     gap: 0;
-  }
-  fieldset {
-    flex-wrap: wrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {
