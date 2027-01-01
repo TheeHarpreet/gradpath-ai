@@ -490,7 +490,7 @@ function AnalysisReview({
   const analysis = workflow.analysis!;
   return (
     <form onSubmit={onSubmit}>
-      <section className="workspace" aria-labelledby="analysis-title">
+      <section className="results-section" aria-labelledby="analysis-title">
         <div className="section-copy">
           <p className="eyebrow">Step 2 of 4</p>
           <h2 id="analysis-title">See the evidence map</h2>
@@ -536,7 +536,7 @@ function AnalysisReview({
         </div>
       </section>
       <section
-        className="workspace review-section"
+        className="results-section review-section"
         aria-labelledby="review-title"
       >
         <div className="section-copy">
@@ -557,31 +557,39 @@ function AnalysisReview({
             </ul>
           </div>
         )}
-        <div className="change-list">
-          {analysis.changes.map((change) => (
-            <ChangeCard
-              key={change.change_id}
-              change={change}
-              decision={decisions[change.change_id] ?? { action: "accept" }}
-              onChange={(decision) => onDecision(change.change_id, decision)}
+        <div className="review-columns">
+          {analysis.changes.length > 0 && (
+            <div className="change-list">
+              {analysis.changes.map((change) => (
+                <ChangeCard
+                  key={change.change_id}
+                  change={change}
+                  decision={decisions[change.change_id] ?? { action: "accept" }}
+                  onChange={(decision) =>
+                    onDecision(change.change_id, decision)
+                  }
+                />
+              ))}
+            </div>
+          )}
+          <div className="final-editor">
+            <label htmlFor="approved-cv">
+              Final CV — exact text to approve
+            </label>
+            <p>
+              Check names, dates, qualifications, technologies, and every claim.
+              Edit anything that is not accurate.
+            </p>
+            <textarea
+              id="approved-cv"
+              value={approvedCv}
+              onChange={(event) => onCv(event.target.value)}
+              minLength={1}
+              maxLength={100000}
+              rows={24}
+              required
             />
-          ))}
-        </div>
-        <div className="final-editor">
-          <label htmlFor="approved-cv">Final CV — exact text to approve</label>
-          <p>
-            Check names, dates, qualifications, technologies, and every claim.
-            Edit anything that is not accurate.
-          </p>
-          <textarea
-            id="approved-cv"
-            value={approvedCv}
-            onChange={(event) => onCv(event.target.value)}
-            minLength={1}
-            maxLength={100000}
-            rows={24}
-            required
-          />
+          </div>
         </div>
         <div className="approval-box">
           <label>
